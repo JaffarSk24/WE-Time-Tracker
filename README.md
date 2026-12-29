@@ -37,7 +37,7 @@ Every feature is also described inside the app, in **Features** in the sidebar.
 ### 📋 Reports, week and history
 * Filter entries by client, project, payment status, period and tag; hours and amount of the filtered entries.
 * Edit, **split** or **merge** entries, mark several as paid or delete them at once, with undo.
-* Export to **CSV** or **JSON**, and a **client report as PDF** with your company details.
+* Export to **CSV** or **JSON**, and a **client report as PDF** with your company details; after saving, the app shows where the file is and opens its folder.
 * **Week**: a timesheet of client · project by weekday, with quick adding of time, and a **day timeline** that shows gaps and overlapping entries.
 * **Locked period**: entries up to a chosen date, and paid entries, cannot be changed by accident.
 * **Import** from Toggl Track and Clockify CSV exports, with a preview and undo.
@@ -56,7 +56,7 @@ Every feature is also described inside the app, in **Features** in the sidebar.
 
 Download the latest version from **[Releases](https://github.com/JaffarSk24/WE-Time-Tracker/releases/latest)**.
 
-### macOS (10.15 or newer, Intel and Apple silicon)
+### macOS (13 Ventura or newer, Intel and Apple silicon)
 1. Download **`WE-Time-Tracker-<version>-mac-universal.dmg`**. One image serves every Mac and runs natively on both Intel and M-series processors.
 2. Open it and drag **WE Time Tracker** into **Applications**.
 3. Open Terminal and run this command once:
