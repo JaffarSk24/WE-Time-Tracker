@@ -52,7 +52,9 @@ contextBridge.exposeInMainWorld('weGDrive', {
 
 // weReport - saves a client report (HTML built in the renderer) as a PDF file.
 contextBridge.exposeInMainWorld('weReport', {
-  savePdf: (html, suggestedName) => ipcRenderer.invoke('report:pdf', html, suggestedName)
+  savePdf: (html, suggestedName) => ipcRenderer.invoke('report:pdf', html, suggestedName),
+  // Shows a report saved in this run in Finder / Explorer.
+  reveal: (filePath) => ipcRenderer.invoke('report:reveal', filePath)
 });
 
 contextBridge.exposeInMainWorld('weCalendar', {

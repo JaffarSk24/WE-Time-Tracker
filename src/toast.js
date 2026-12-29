@@ -1,5 +1,5 @@
 // WE Time Tracker — lightweight toasts instead of blocking alert().
-// showToast(message, { type: 'success'|'error'|'info', actionLabel, onAction, duration })
+// showToast(message, { type: 'success'|'error'|'info', detail, actionLabel, onAction, duration })
 // An action button (e.g. 'Undo') provides undo without confirm dialogs.
 
 let container = null;
@@ -14,7 +14,7 @@ function ensureContainer() {
 }
 
 export function showToast(message, options = {}) {
-  const { type = 'info', actionLabel = null, onAction = null, duration = 4500 } = options;
+  const { type = 'info', detail = null, actionLabel = null, onAction = null, duration = 4500 } = options;
 
   const host = ensureContainer();
   const toast = document.createElement('div');
@@ -23,6 +23,12 @@ export function showToast(message, options = {}) {
   const text = document.createElement('span');
   text.className = 'toast-message';
   text.textContent = message;
+  if (detail) {
+    const detailEl = document.createElement('span');
+    detailEl.className = 'toast-detail';
+    detailEl.textContent = detail;
+    text.appendChild(detailEl);
+  }
   toast.appendChild(text);
 
   let timeoutId = null;

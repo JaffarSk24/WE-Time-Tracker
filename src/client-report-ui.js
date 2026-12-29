@@ -38,6 +38,21 @@ export function initReportSenderSettings() {
 }
 
 // ---------------- Export ----------------
+// Says where the PDF went and offers to show it in Finder / Explorer.
+function showSavedToast(filePath) {
+  const onMac = Boolean(window.weTimer && window.weTimer.platform === 'darwin');
+  showToast(t('creport-saved'), {
+    type: 'success',
+    detail: filePath,
+    duration: 12000,
+    actionLabel: t(onMac ? 'creport-reveal-mac' : 'creport-reveal'),
+    onAction: async () => {
+      const res = await window.weReport.reveal(filePath);
+      if (!res || !res.ok) showToast(t('creport-reveal-missing'), { type: 'error' });
+    }
+  });
+}
+
 // filteredLogs: what Reports shows now; clientId and statusFilter: its filters.
 export async function exportClientReport(filteredLogs, clientId, statusFilter) {
   if (!clientId) {
@@ -66,7 +81,7 @@ export async function exportClientReport(filteredLogs, clientId, statusFilter) {
   if (window.weReport && window.weReport.savePdf) {
     try {
       const res = await window.weReport.savePdf(html, fileName);
-      if (res && res.ok) showToast(t('creport-saved'), { type: 'success' });
+      if (res && res.ok) showSavedToast(res.filePath);
       else if (!res || !res.canceled) showToast(t('creport-failed'), { type: 'error' });
     } catch (e) {
       console.error('Client report failed', e);

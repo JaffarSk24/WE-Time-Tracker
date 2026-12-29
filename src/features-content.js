@@ -172,9 +172,9 @@ export const FEATURES = [
     title: { ru: 'Отчёт для клиента в PDF', en: 'Client report as PDF' },
     body: {
       ru: ['Аккуратный документ для клиента: ваши реквизиты, клиент, период, таблица работ с временем и суммой, итоги по проектам. Без внутренних данных: платежей и баланса там нет.',
-        'Выберите клиента и период в фильтрах и нажмите «Отчёт для клиента (PDF)». Реквизиты для шапки заполняются один раз в настройках.'],
+        'Выберите клиента и период в фильтрах и нажмите «Отчёт для клиента (PDF)». Реквизиты для шапки заполняются один раз в настройках. После сохранения приложение покажет, где лежит файл, и откроет его папку по кнопке.'],
       en: ['A clean document for the client: your details, the client, the period, a table of work with time and amount, totals per project. No internal data: payments and balance are not in it.',
-        'Pick the client and period in the filters and press "Client report (PDF)". The header details are filled in once in Settings.']
+        'Pick the client and period in the filters and press "Client report (PDF)". The header details are filled in once in Settings. After saving, the app shows where the file is and opens its folder at a click.']
     },
     where: { ru: 'Отчёты & Логи; реквизиты в Настройках', en: 'Reports & Logs; details in Settings' }
   },

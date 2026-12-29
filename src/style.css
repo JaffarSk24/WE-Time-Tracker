@@ -1535,7 +1535,15 @@ textarea:focus {
 .toast-error   { border-left: 3px solid var(--danger, #f43f5e); }
 .toast-info    { border-left: 3px solid var(--accent-indigo, #6366f1); }
 
-.toast-message { flex: 1; }
+.toast-message { flex: 1; min-width: 0; }
+
+.toast-detail {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.78rem;
+  color: var(--text-muted, #64748b);
+  overflow-wrap: anywhere;
+}
 
 .toast-action {
   background: none;

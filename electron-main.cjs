@@ -790,7 +790,16 @@ function initGDriveIpc() {
 // The renderer builds the report HTML (src/client-report.js); here it is
 // rendered in a hidden window with scripts off, printed to an A4 PDF with
 // page numbers, and saved where the user chooses.
+// Reports saved in this run: only these may be shown in the file manager.
+const savedReports = new Set();
+
 function initReportIpc() {
+  ipcMain.handle('report:reveal', (_e, filePath) => {
+    if (!savedReports.has(filePath) || !fs.existsSync(filePath)) return { ok: false };
+    shell.showItemInFolder(filePath);
+    return { ok: true };
+  });
+
   ipcMain.handle('report:pdf', async (_e, html, suggestedName) => {
     if (typeof html !== 'string' || !html) return { ok: false, error: 'empty' };
     const safeName = String(suggestedName || 'Report.pdf').replace(/[\\/:*?"<>|]/g, ' ').trim() || 'Report.pdf';
@@ -821,6 +830,7 @@ function initReportIpc() {
       });
       if (result.canceled || !result.filePath) return { ok: false, canceled: true };
       fs.writeFileSync(result.filePath, pdf);
+      savedReports.add(result.filePath);
       return { ok: true, filePath: result.filePath };
     } catch (e) {
       console.error('Client report PDF failed:', e);
